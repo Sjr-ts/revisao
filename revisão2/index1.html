@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Skybox Exemplo</title>
+  <style>
+    body { margin: 0; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+  <script>
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    // SKYBOX ─ Importante para criar o galpão imersivo
+    const loader = new THREE.CubeTextureLoader();
+    const sky = loader.load([
+      "https://threejs.org/examples/textures/cube/Bridge2/posx.jpg",
+      "https://threejs.org/examples/textures/cube/Bridge2/negx.jpg",
+      "https://threejs.org/examples/textures/cube/Bridge2/posy.jpg",
+      "https://threejs.org/examples/textures/cube/Bridge2/negy.jpg",
+      "https://threejs.org/examples/textures/cube/Bridge2/posz.jpg",
+      "https://threejs.org/examples/textures/cube/Bridge2/negz.jpg"
+    ]);
+    scene.background = sky;
+
+    // Objeto simples
+    const cube = new THREE.Mesh(
+      new THREE.BoxGeometry(1, 1, 1),
+      new THREE.MeshStandardMaterial({ color: 0xff0000 })
+    );
+    scene.add(cube);
+
+    // Luz
+    const light = new THREE.DirectionalLight(0xffffff, 1);
+    light.position.set(4, 3, 5);
+    scene.add(light);
+
+    camera.position.z = 3;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      cube.rotation.y += 0.01;
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
+</body>
+</html>

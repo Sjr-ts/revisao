@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+</head>
+<body>
+  <a-scene>
+    <a-box id="box" position="0 1 -3" color="tomato" 
+           animation="property: rotation; to: 0 360 0; loop: true; dur: 3000">
+    </a-box>
+    <a-entity position="0 1 -2" text="value: Clique para pausar; color: white;">
+    </a-entity>
+  </a-scene>
+
+  <script>
+    const box = document.querySelector("#box");
+
+    // Pausar animação ao clicar:
+    window.onclick = () => {
+      box.removeAttribute("animation");
+    };
+  </script>
+
+</body>
+</html>
